@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Card Game</title>
+
+  <!-- Load libraries -->
+  <script src="https://unpkg.com/jspsych@8.2.3"></script>
+
+  <!-- Initialize jsPsych -->
+  <script src="./js/init-jspsych.js"></script>
+
+  <!-- Load jsPsych plug-ins -->
+  <script src="./js/plugin-mrst-trial.js"></script>
+  <script src="./js/plugin-mrst-instructions.js"></script>
+  <script src="./js/plugin-mrst-comprehension.js"></script>
+  <script src="./js/plugin-screen-check.js"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-preload@2.1.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-fullscreen@2.1.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-call-function@2.1.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.1.0"></script>
+
+  <!-- Load expeirment -->
+  <script src="./js/mrst-experiment.js"></script>
+  <script src="./js/mrst-instructions.js"></script>
+
+  <!-- Load CSS styles -->
+  <link href="https://unpkg.com/jspsych@8.2.3/css/jspsych.css" rel="stylesheet" type="text/css" />
+  <link href="./css/mrst-css.min.css" rel="stylesheet" type="text/css"></link>
+
+</head>
+<body></body>
+<script>
+
+  // Define image preloading.
+  var PRELOAD = {
+    type: jsPsychPreload,
+    images: [stimuli],
+    message: 'Loading images. This may take a moment depending on your internet connection.',
+    error_message: '<p>The experiment failed to load. Please try restarting your browser.</p><p>If this error persists after 3-4 restarts, please contact the experimenter.</p>',
+    continue_after_error: false,
+    show_progress_bar: true,
+    max_load_time: 30000
+  }
+
+  // Define experiment fullscreen.
+  var FULLSCREEN = {
+    type: jsPsychFullscreen,
+    fullscreen_mode: true
+  }
+
+  // Exit fullscreen at the end of the task.
+  var EXIT_FULLSCREEN = {
+    type: jsPsychFullscreen,
+    fullscreen_mode: false,
+    delay_after: 0
+  }
+
+  // Initialize timeline.
+  var timeline = [];
+  timeline = timeline.concat(PRELOAD);
+  timeline = timeline.concat(FULLSCREEN);
+  timeline = timeline.concat(INSTRUCTIONS_SKIP);
+  timeline = timeline.concat(INSTRUCTIONS);
+  timeline = timeline.concat(READY);
+  timeline = timeline.concat(MRST);
+  timeline = timeline.concat(EXIT_FULLSCREEN);
+  timeline = timeline.concat(END_SCREEN);
+
+  // Execute timeline.
+  jsPsych.run(timeline);
+
+</script>
+</html>
